@@ -1,0 +1,16 @@
+[package]
+name = "fuzzy_parking"
+version = "0.1.0"
+edition = "2021"
+description = "Self-parking car or truck (tractor with semi-trailer) driven by fuzzy logic controllers"
+
+[dependencies]
+eframe = "0.31"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement"] }
+
+[profile.release]
+opt-level = 2
