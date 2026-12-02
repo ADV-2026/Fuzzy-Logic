@@ -7,11 +7,14 @@
     <link data-trunk rel="rust" data-bin="fuzzy_parking">
     <style>
         html, body { margin: 0; height: 100%; overflow: hidden; background: #ffffff; }
-        canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+        /* The canvas lies above the loading screen. It is transparent until the app
+           draws its first frame, which then covers the loading screen by itself. */
+        canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; z-index: 1; }
 
-        /* Shown while the WebAssembly module downloads and starts; removed by the app. */
+        /* Shown while the WebAssembly module downloads and starts (behind the canvas);
+           the app also removes it once it runs. */
         #loading {
-            position: absolute; inset: 0; z-index: 10;
+            position: absolute; inset: 0; z-index: 0; pointer-events: none;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             gap: 18px; background: #ffffff; color: #3c3c3c;
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

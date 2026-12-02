@@ -41,8 +41,28 @@ fn main() {
                 Box::new(|cc| Ok(Box::new(app::ParkingApp::new(cc)))),
             )
             .await;
-        if let Err(e) = result {
-            panic!("failed to start eframe: {e:?}");
+
+        // The "Loading..." screen from index.html: remove it once the app runs,
+        // or turn it into an error message.
+        let loading = document.get_element_by_id("loading");
+        match result {
+            Ok(()) => {
+                if let Some(loading) = loading {
+                    loading.remove();
+                }
+            }
+            Err(e) => {
+                if let Some(loading) = loading {
+                    loading.set_class_name("failed");
+                    loading.set_inner_html(
+                        "<div class=\"title\">Self-parking car / truck (fuzzy logic)</div>\
+                         <div class=\"spinner\"></div>\
+                         <div class=\"text\">The application could not start. \
+                         See the browser console for details.</div>",
+                    );
+                }
+                panic!("failed to start eframe: {e:?}");
+            }
         }
     });
 }
