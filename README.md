@@ -183,6 +183,7 @@ no threads), so it behaves identically on desktop and web and can be tested head
 
 ## Background and references
 
+- **[Fuzzy logic — Wikipedia](https://en.wikipedia.org/wiki/Fuzzy_logic)**
 - **[Autonomous Parking Using Fuzzy Inference System — MathWorks](https://www.mathworks.com/help/fuzzy/autonomous-parking-using-fuzzy-inference-system.html)**
   — a related MATLAB example. It parks a car head-on into a spot, using a tree of Sugeno fuzzy
   systems trained with ANFIS: separate forward and backward steering/speed systems, merged by
